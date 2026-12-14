@@ -1,0 +1,11 @@
+.env*
+.npmrc
+data/
+docs/
+scripts/
+tests/
+deploy/
+node_modules/
+*.sqlite*
+*.db*
+*.log

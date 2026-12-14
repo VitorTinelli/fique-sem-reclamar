@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+data/
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
+node_modules/
+coverage/
+.vercel/
+*.log
+/.npmrc
+/DESIGN.md
+/PRODUCT.md
+/docs/amanhecer.png
+/docs/ilustracao.md

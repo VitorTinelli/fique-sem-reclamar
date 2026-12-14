@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fdfbf6">
+  <title>Um dia sem reclamar</title>
+  <link rel="icon" href="/sol.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/amanhecer.webp" as="image">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="entry" class="entry">
+    <section class="landscape" aria-labelledby="title">
+      <div class="cover">
+        <h1 id="title">Um dia sem<br><em>reclamar.<svg aria-hidden="true" viewBox="0 0 352 22" preserveAspectRatio="none"><path d="M2 17Q140 -7 316 6C335 7 352 10 350 13Q349 15 337 14Q153 5 11 21C5 22 0 21 2 17Z"/></svg></em></h1>
+        <p>24 horas para mudar um hábito.</p>
+      </div>
+    </section>
+    <div class="access">
+      <button type="button" class="help quiet" data-help><span data-icon="help"></span>Como funciona</button>
+      <div class="auth">
+        <img class="sun" src="/sol.svg" alt="" width="60" height="47">
+        <div id="login">
+          <h2>Boas-vindas!</h2>
+          <p class="intro">Entre com o e-mail cadastrado para continuar.</p>
+          <form id="login-form" method="post">
+            <label for="email">E-mail</label>
+            <div class="input">
+              <span data-icon="mail"></span>
+              <input required type="email" id="email" name="email" maxlength="254" autocomplete="username" placeholder="nome@exemplo.com" autocapitalize="none" spellcheck="false">
+            </div>
+            <label for="password">Senha</label>
+            <div class="input">
+              <span data-icon="lock"></span>
+              <input required type="password" id="password" name="password" maxlength="128" autocomplete="current-password" placeholder="Digite sua senha">
+              <button class="reveal" type="button" aria-label="Mostrar senha" aria-controls="password"><span data-icon="eye"></span></button>
+            </div>
+            <p class="error" role="alert"></p>
+            <button class="primary" type="submit">Entrar<span data-icon="right"></span></button>
+          </form>
+          <aside class="hint">
+            <span data-icon="key"></span>
+            <div><strong>Primeiro acesso?</strong><p>Use sua senha provisória. No próximo passo, você cria uma senha pessoal.</p></div>
+          </aside>
+        </div>
+        <div id="change" hidden>
+          <h2 tabindex="-1">Crie sua senha</h2>
+          <p class="intro">Olá, <span id="account-name"></span>! Escolha uma senha com pelo menos 8 caracteres, diferente da provisória.</p>
+          <form id="change-form" method="post">
+            <input type="email" id="account" name="username" autocomplete="username" hidden>
+            <label for="new-password">Nova senha</label>
+            <div class="input">
+              <span data-icon="lock"></span>
+              <input required type="password" id="new-password" name="newPassword" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Pelo menos 8 caracteres">
+              <button class="reveal" type="button" aria-label="Mostrar senha" aria-controls="new-password"><span data-icon="eye"></span></button>
+            </div>
+            <label for="confirm-password">Confirme a nova senha</label>
+            <div class="input">
+              <span data-icon="lock"></span>
+              <input required type="password" id="confirm-password" name="confirmation" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Repita a nova senha">
+              <button class="reveal" type="button" aria-label="Mostrar senha" aria-controls="confirm-password"><span data-icon="eye"></span></button>
+            </div>
+            <p class="error" role="alert"></p>
+            <button class="primary" type="submit">Salvar e entrar<span data-icon="right"></span></button>
+          </form>
+          <button class="back quiet" data-logout type="button"><span data-icon="left"></span>Voltar ao login</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="panel" hidden>
+    <header class="top">
+      <div class="brand"><img src="/sol.svg" alt="" width="40" height="32"> <span>Um dia sem <em>reclamar.</em></span></div>
+      <button class="quiet help" data-help aria-label="Como funciona"><span data-icon="help"></span><span>Como funciona</span></button>
+      <div class="profile">
+        <button id="profile-button" aria-expanded="false" aria-controls="profile-menu" aria-label="Minha conta">
+          <span class="avatar"></span><span id="username"></span><span data-icon="down"></span>
+        </button>
+        <div id="profile-menu" hidden>
+          <strong id="fullname"></strong>
+          <p id="address"></p>
+          <button data-logout><span data-icon="logout"></span>Sair da conta</button>
+        </div>
+      </div>
+    </header>
+    <main class="dashboard">
+      <nav aria-label="Modo do desafio">
+        <button data-mode="individual" aria-pressed="true"><span data-icon="person"></span>Individual</button>
+        <button data-mode="group" aria-pressed="false"><span data-icon="users"></span>Em grupo</button>
+      </nav>
+      <div id="connection" role="status" hidden>Não foi possível atualizar os dados. <button id="retry">Tentar novamente</button></div>
+      <div class="workspace" hidden>
+        <section class="clock">
+          <h1 id="clock-title"></h1>
+          <time role="timer" id="timer">00:00:00</time>
+          <div class="goal">
+            <div class="track"><div id="progress"></div></div>
+            <p id="goal-text" aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="details">
+          <div class="details-heading">
+            <h2 id="details-title"></h2>
+            <button class="primary" id="clock-button"></button>
+          </div>
+          <p class="description"><span id="details-lock" data-icon="lock"></span><span id="details-caption"></span></p>
+          <section id="suggestions" aria-labelledby="suggestions-title" hidden>
+            <h3 id="suggestions-title">Indicações de reclamação</h3>
+            <ul id="suggestion-list"></ul>
+          </section>
+          <div id="individual">
+            <dl class="summary">
+              <div><dt><span data-icon="trophy"></span>Melhor tempo</dt><dd id="best"></dd></div>
+              <div><dt><span data-icon="message"></span>Reclamações</dt><dd id="count"></dd></div>
+            </dl>
+            <h3>Meu histórico</h3>
+            <div id="personal-history"></div>
+          </div>
+          <div id="group" hidden>
+            <dl class="summary">
+              <div>
+                <dt><span data-icon="trophy"></span>Maior tempo atual</dt>
+                <dd><time id="group-best"></time><span id="group-leader"></span></dd>
+              </div>
+              <div>
+                <dt><span data-icon="message"></span>Reclamações</dt>
+                <dd id="group-count"></dd>
+              </div>
+            </dl>
+            <div class="switch" aria-label="Ver no grupo">
+              <button data-list="members" aria-pressed="true">Participantes <span id="total"></span></button>
+              <button data-list="activity" aria-pressed="false">Histórico</button>
+            </div>
+            <ul id="members"></ul>
+            <div id="activity" hidden></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button class="close" aria-label="Fechar" data-close><span data-icon="close"></span></button>
+    <img src="/sol.svg" width="48" height="38" alt="">
+    <h2 id="guide-title">Como funciona</h2>
+    <p>O desafio é passar 24 horas sem reclamar. O mesmo relógio aparece no Individual e em grupo. Clique em <strong>Começar desafio</strong> para iniciar.</p>
+    <h3><span data-icon="lock"></span>Individual</h3>
+    <p>Uma reclamação registrada aqui reinicia seu relógio. O motivo e o registro ficam no seu histórico individual.</p>
+    <h3><span data-icon="users"></span>Em grupo</h3>
+    <p>Os integrantes veem os tempos do grupo e podem indicar uma reclamação. O destinatário pode aceitar ou recusar a indicação. Depois do aceite, os detalhes de uma reclamação privada ficam visíveis só para quem escreveu e quem aceitou.</p>
+    <h3><span data-icon="reset"></span>A cada reclamação</h3>
+    <p>O relógio recomeça do zero nas duas telas. Ao completar 24 horas, você conquista a meta e o relógio segue contando.</p>
+    <button class="primary" data-close>Entendi</button>
+  </dialog>
+  <dialog id="confirmation" aria-labelledby="question" aria-describedby="consequence">
+    <button class="close" aria-label="Fechar" data-close><span data-icon="close"></span></button>
+    <span class="reset-symbol" data-icon="reset"></span>
+    <h2 id="question">Registrar reclamação?</h2>
+    <p id="consequence"></p>
+    <label for="complaint-description">Qual foi a reclamação? (opcional)</label>
+    <textarea id="complaint-description" rows="3" maxlength="500" placeholder="Descreva o que aconteceu"></textarea>
+    <div id="group-visibility" hidden>
+      <label for="complaint-visibility">Visibilidade no grupo</label>
+      <select id="complaint-visibility" aria-describedby="visibility-help">
+        <option value="private">Privada</option>
+        <option value="public">Pública</option>
+      </select>
+      <p id="visibility-help">Na privada, só quem escreveu e quem recebeu veem o motivo. Na pública, todo o grupo pode ver.</p>
+    </div>
+    <p class="error" role="alert"></p>
+    <div class="actions">
+      <button class="secondary" data-close autofocus>Cancelar</button>
+      <button class="primary" id="confirm">Registrar e reiniciar</button>
+    </div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <noscript>Ative o JavaScript no seu navegador para entrar no desafio.</noscript>
+</body>
+</html>
