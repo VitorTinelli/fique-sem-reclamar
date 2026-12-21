@@ -157,16 +157,16 @@ test('o relógio é compartilhado e só o destinatário pode confirmar uma indic
 
   site.advance(5000);
   const accepted = await b.request('suggestions/decision', { id, decision: 'accept' });
-  assert.equal(accepted.individual.startedAt, accepted.now);
-  assert.equal(member(accepted, pedroId).startedAt, accepted.now);
+  assert.equal(accepted.individual.startedAt, reset.now);
+  assert.equal(member(accepted, pedroId).startedAt, reset.now);
   assert.equal(accepted.individual.count, 2);
-  assert.equal(accepted.individual.history[0].durationMs, 5000);
+  assert.equal(accepted.individual.history[0].durationMs, 0);
   assert.deepEqual(accepted.suggestions, []);
   assert.equal((await a.dashboard()).group.history[0].description, 'Motivo da indicação.');
-  assert.deepEqual((await observer.dashboard()).group.history, [{ at: accepted.now }]);
+  assert.deepEqual((await observer.dashboard()).group.history, [{ at: reset.now }]);
   await b.request('suggestions/decision', { id, decision: 'accept' }, 409);
 
-  const publicIndication = { ...indication, expectedStartedAt: accepted.now, visibility: 'public' };
+  const publicIndication = { ...indication, expectedStartedAt: accepted.individual.startedAt, visibility: 'public' };
   await a.request('complaints', publicIndication);
   const toReject = (await b.dashboard()).suggestions[0].id;
   const rejected = await b.request('suggestions/decision', { id: toReject, decision: 'reject' });
@@ -226,4 +226,28 @@ test('reiniciar o servidor preserva senha, registros e progresso sem repetir a c
   assert.deepEqual(current.individual, saved.individual);
   assert.deepEqual(current.group, saved.group);
   assert.deepEqual(current.suggestions, pending);
+});
+
+test('reclamações retroativas dividem os intervalos e preservam a reclamação mais recente', async () => {
+  await using site = await app();
+  const user = site.client();
+  const id = await user.activate(pedro);
+  await user.request('start', { mode: 'individual' });
+  site.advance(60_000);
+  const first = await user.request('complaints', { mode: 'individual', expectedStartedAt: start });
+  site.advance(60_000);
+  const body = { mode: 'individual', expectedStartedAt: first.now };
+  await user.request('complaints', { ...body, at: start - 1 }, 400);
+  await user.request('complaints', { ...body, at: start + 120_001 }, 400);
+  const retro = await user.request('complaints', { ...body, at: start + 20_000 });
+  assert.equal(retro.individual.startedAt, first.now);
+  assert.deepEqual(retro.individual.history.map(c => c.durationMs), [40_000, 20_000]);
+  await user.request('complaints', { mode: 'group', targetId: id, expectedStartedAt: first.now, at: start + 90_000 });
+  const pending = (await user.dashboard()).suggestions[0];
+  site.advance(30_000);
+  const accepted = await user.request('suggestions/decision', { id: pending.id, decision: 'accept' });
+  assert.equal(accepted.individual.startedAt, start + 90_000);
+  assert.equal(accepted.now - accepted.individual.startedAt, 60_000);
+  assert.deepEqual(accepted.individual.history.map(c => c.durationMs), [30_000, 40_000, 20_000]);
+  assert.equal(accepted.individual.bestMs, 40_000);
 });

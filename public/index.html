@@ -150,11 +150,11 @@
     <h2 id="guide-title">Como funciona</h2>
     <p>O desafio é passar 24 horas sem reclamar. O mesmo relógio aparece no Individual e em grupo. Clique em <strong>Começar desafio</strong> para iniciar.</p>
     <h3><span data-icon="lock"></span>Individual</h3>
-    <p>Uma reclamação registrada aqui reinicia seu relógio. O motivo e o registro ficam no seu histórico individual.</p>
+    <p>Uma reclamação registrada aqui atualiza seu relógio. O motivo e o registro ficam no seu histórico individual.</p>
     <h3><span data-icon="users"></span>Em grupo</h3>
     <p>Os integrantes veem os tempos do grupo e podem indicar uma reclamação. O destinatário pode aceitar ou recusar a indicação. Depois do aceite, os detalhes de uma reclamação privada ficam visíveis só para quem escreveu e quem aceitou.</p>
     <h3><span data-icon="reset"></span>A cada reclamação</h3>
-    <p>O relógio recomeça do zero nas duas telas. Ao completar 24 horas, você conquista a meta e o relógio segue contando.</p>
+    <p>O relógio conta a partir da reclamação mais recente nas duas telas. Registros retroativos ajustam o histórico e o tempo. Ao completar 24 horas, você conquista a meta e o relógio segue contando.</p>
     <button class="primary" data-close>Entendi</button>
   </dialog>
   <dialog id="confirmation" aria-labelledby="question" aria-describedby="consequence">
@@ -162,6 +162,9 @@
     <span class="reset-symbol" data-icon="reset"></span>
     <h2 id="question">Registrar reclamação?</h2>
     <p id="consequence"></p>
+    <label for="complaint-at">Data e horário da reclamação (opcional)</label>
+    <input id="complaint-at" type="datetime-local" step="1" aria-describedby="complaint-at-help">
+    <p id="complaint-at-help">Deixe em branco para registrar o horário atual.</p>
     <label for="complaint-description">Qual foi a reclamação? (opcional)</label>
     <textarea id="complaint-description" rows="3" maxlength="500" placeholder="Descreva o que aconteceu"></textarea>
     <div id="group-visibility" hidden>
@@ -175,7 +178,7 @@
     <p class="error" role="alert"></p>
     <div class="actions">
       <button class="secondary" data-close autofocus>Cancelar</button>
-      <button class="primary" id="confirm">Registrar e reiniciar</button>
+      <button class="primary" id="confirm">Registrar reclamação</button>
     </div>
   </dialog>
   <div id="notice" role="status" hidden></div>

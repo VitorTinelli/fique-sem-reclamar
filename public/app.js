@@ -211,12 +211,13 @@ function ask(member) {
   target = { mode, expectedStartedAt: member.startedAt };
   if (group) target.targetId = member.id;
   $('#question').textContent = group ? 'Indicar reclamação?' : 'Registrar reclamação?';
-  $('#confirm').textContent = group ? 'Enviar indicação' : 'Registrar e reiniciar';
+  $('#confirm').textContent = group ? 'Enviar indicação' : 'Registrar reclamação';
   $('#consequence').textContent = group ?
     'A indicação para ' + member.name + ' só vai contar como reclamação depois que a pessoa aceitar.' :
-    'Seu relógio vai recomeçar do zero nas duas telas. Só você verá este registro e o motivo.';
+    'Seu relógio e histórico serão recalculados nas duas telas. Só você verá este registro e o motivo.';
   $('#confirmation .error').textContent = '';
   $('#complaint-description').value = '';
+  $('#complaint-at').value = '';
   $('#group-visibility').hidden = !group;
   $('#complaint-visibility').value = 'private';
   confirmBox.showModal();
@@ -237,11 +238,17 @@ confirmBox.addEventListener('cancel', event => { if (pending) event.preventDefau
 $('#confirm').addEventListener('click', event => {
   const description = $('#complaint-description').value;
   const body = { ...target, description };
+  const field = $('#complaint-at');
+  if (field.validity.badInput) {
+    $('#confirmation .error').textContent = 'Informe uma data e horário válidos.';
+    return;
+  }
+  if (field.value) body.at = new Date(field.value).getTime();
   if (target.mode === 'group') body.visibility = $('#complaint-visibility').value;
   submit(event.currentTarget, 'complaints', body, () => {
     confirmBox.close();
     notice(body.mode === 'group' ? 'Indicação enviada. Aguardando aceite.' :
-      'Reclamação registrada. O relógio recomeçou do zero.');
+      'Reclamação registrada. Relógio e histórico atualizados.');
   }, $('#confirmation .error'));
 });
 
@@ -250,7 +257,7 @@ $('#suggestion-list').addEventListener('click', event => {
   if (!button) return;
   const { suggestion, decision } = button.dataset;
   submit(button, 'suggestions/decision', { id: Number(suggestion), decision }, () => {
-    notice(decision === 'accept' ? 'Indicação aceita. Seu relógio recomeçou do zero.' : 'Indicação recusada.');
+    notice(decision === 'accept' ? 'Indicação aceita. Relógio e histórico atualizados.' : 'Indicação recusada.');
     const next = $('#suggestion-list button') ?? document.querySelector('nav button[aria-pressed="true"]');
     next.focus();
   });

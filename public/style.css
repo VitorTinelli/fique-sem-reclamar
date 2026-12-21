@@ -318,7 +318,7 @@ dialog h3 { display: flex; align-items: center; gap: .5rem; font-size: 1rem; mar
 dialog p { color: var(--muted); font-size: .96rem; }
 dialog strong { color: var(--text); font-weight: 650; }
 #confirmation label { margin-top: 1rem; }
-#complaint-description, #complaint-visibility {
+#complaint-description, #complaint-visibility, #complaint-at {
   width: 100%;
   padding: .7rem .85rem;
   border: 1px solid #a9b5a9;
@@ -326,7 +326,7 @@ dialog strong { color: var(--text); font-weight: 650; }
 }
 #complaint-description { resize: vertical; }
 #complaint-description:focus-visible, #complaint-visibility:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-#visibility-help { margin: .45rem 0 0; font-size: .88rem; }
+#visibility-help, #complaint-at-help { margin: .45rem 0 0; font-size: .88rem; }
 dialog > .primary { width: 100%; margin-top: 1.6rem; }
 .reset-symbol { background: #ffedc8; color: #844607; padding: .9rem; border-radius: 50%; }
 .reset-symbol .icon { width: 24px; height: 24px; }

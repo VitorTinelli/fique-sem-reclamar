@@ -87,7 +87,7 @@ function renderSuggestions(suggestions) {
       : 'Ao aceitar, o motivo ficará visível para você e para quem indicou.'));
     if (item.description) row.append(element('p', 'event-description', item.description));
     const actions = element('div', 'suggestion-actions');
-    for (const [decision, label, style] of [['accept', 'Aceitar e reiniciar', 'primary'], ['reject', 'Recusar', 'secondary']]) {
+    for (const [decision, label, style] of [['accept', 'Aceitar', 'primary'], ['reject', 'Recusar', 'secondary']]) {
       const button = element('button', style, label);
       button.dataset.suggestion = item.id;
       button.dataset.decision = decision;
@@ -203,7 +203,7 @@ export function dashboard() {
     $('#details-title').textContent = group ? 'Grupo ' + data.group.name : 'Meu progresso';
     $('#details-lock').hidden = group;
     $('#details-caption').textContent = group ?
-      'Indique uma reclamação para quem já começou. O relógio reinicia após o aceite.' :
+      'Indique uma reclamação para quem já começou. O relógio é recalculado após o aceite.' :
       'Seu relógio é o mesmo do grupo. Só você pode ver seu histórico individual.';
     $('#group').hidden = !group;
     $('#individual').hidden = group;
